@@ -228,6 +228,7 @@
                 display: flex;
                 align-items: center;
                 gap: 32px;
+                height: 100%;
             }
         }
 
@@ -240,6 +241,111 @@
 
         .nav-links a:hover {
             color: var(--text-main);
+        }
+
+        /* Dropdown Mega-Menu */
+        .dropdown {
+            position: relative;
+            display: flex;
+            align-items: center;
+            height: 100%;
+        }
+
+        .dropbtn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            height: 100%;
+        }
+
+        .dropdown:hover .dropbtn {
+            color: var(--text-main);
+        }
+
+        .dropbtn::after {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-right: 1.5px solid currentColor;
+            border-bottom: 1.5px solid currentColor;
+            transform: rotate(45deg) translateY(-2px);
+            transition: transform 0.3s var(--ease-out);
+        }
+
+        .dropdown:hover .dropbtn::after {
+            transform: rotate(-135deg) translateY(-2px) translateX(-2px);
+        }
+
+        .dropdown-content {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(15px);
+            min-width: 260px;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-float);
+            padding: 12px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s var(--ease-out);
+            display: flex;
+            flex-direction: column;
+            pointer-events: none;
+            z-index: 200;
+        }
+
+        .dropdown:hover .dropdown-content {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+            pointer-events: auto;
+        }
+
+        .dropdown-content a {
+            padding: 10px 16px;
+            color: var(--text-main);
+            border-radius: var(--radius-sm);
+            text-decoration: none;
+            display: block;
+        }
+
+        .dropdown-content a:hover {
+            background-color: var(--bg-light);
+            color: var(--accent-highlight);
+        }
+
+        .drop-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 8px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .drop-group:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .drop-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-light-muted);
+            padding: 8px 16px 4px;
+            font-weight: 600;
+        }
+
+        .dropdown-content a.drop-sub {
+            padding-left: 24px;
+            font-size: 0.8125rem;
+            color: var(--text-muted);
+            font-weight: 400;
         }
 
         .nav-actions {
@@ -846,10 +952,54 @@
                 <img src="img/AB%20LOGO%20BLACK%20X%20TRANSPARENT.png" alt="Airbuild Logo" style="height: 32px;">
             </a>
             <nav class="nav-links">
-                <a href="#technology">Technology</a>
-                <a href="#solutions">Products</a>
-                <a href="#projects">Projects</a>
-                <a href="#company">Company</a>
+                <div class="dropdown">
+                    <a href="#solution" class="dropbtn">Solution</a>
+                    <div class="dropdown-content">
+                        <a href="#">The Problem We Solve</a>
+                        <a href="#">How It Works</a>
+                        <a href="#">The Science</a>
+                        <a href="#">For Cities</a>
+                        <a href="#">For Municipalities</a>
+                        <a href="#">Impact Calculator <span style="display:block; font-size:0.75rem; color: var(--text-light-muted); margin-top:2px;">Enter your city - see your numbers</span></a>
+                    </div>
+                </div>
+                
+                <div class="dropdown">
+                    <a href="#products" class="dropbtn">Products</a>
+                    <div class="dropdown-content">
+                        <div class="drop-group">
+                            <div class="drop-title">Biopod</div>
+                            <a href="#" class="drop-sub">How Biopod Works</a>
+                            <a href="#" class="drop-sub">Technical Specs</a>
+                            <a href="#" class="drop-sub">Benefits</a>
+                        </div>
+                        <a href="#">Carbon Credits</a>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <a href="#projects" class="dropbtn">Projects</a>
+                    <div class="dropdown-content">
+                        <a href="#">All Projects</a>
+                        <a href="#">Green River, Utah</a>
+                        <a href="#">Live Impact Data</a>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <a href="#company" class="dropbtn">Company</a>
+                    <div class="dropdown-content">
+                        <div class="drop-group">
+                            <div class="drop-title">About Us</div>
+                            <a href="#" class="drop-sub">Mission</a>
+                            <a href="#" class="drop-sub">Vision</a>
+                        </div>
+                        <a href="#">Our Team</a>
+                        <a href="#">Advisors</a>
+                        <a href="#">Press & Media</a>
+                        <a href="#">Careers</a>
+                    </div>
+                </div>
             </nav>
             <div class="nav-actions">
                 <a href="#" class="btn btn-ghost" style="display:none;">Sign In</a>
